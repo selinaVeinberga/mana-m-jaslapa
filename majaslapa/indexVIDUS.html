@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="lapa" width="600" height="800" style="border:2px solid black;"></canvas>
+            <script>
+                const canvas = document.getElementById('lapa');
+                const ctx = canvas.getContext("2d");
+                let grozaX = 300;
+                const grozaPlatums = 120;
+                const grozaAugstums = 120;
+
+               const grozaAttels = new Image();
+               grozaAttels.src =
+               "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0OySTpN2NLG9U6dDORpU91aqp5YkI3C1AhQ&s";
+
+               const bumbasAttels = new Image();
+               bumbasAttels.src = 
+               "https://png.pngtree.com/png-clipart/20250119/original/pngtree-beautiful-transparent-water-drop-design-png-image_19947535.png";
+
+
+
+                let bumbasX = Math.random() * (canvas.width-16);
+                let bumbasY = 0;
+                const bumbasRadiuss = 55;
+                let punkti = 0;
+                function zimet() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    // groza zīmēšana
+                   ctx.drawImage(grozaAttels, grozaX, canvas.height - grozaAugstums, grozaPlatums, grozaAugstums);
+                // Bumbas zīmēšana
+                    ctx.drawImage(bumbasAttels, bumbasX, bumbasY, bumbasRadiuss, bumbasRadiuss);
+
+
+                    ctx.fillStyle = "black";
+                    ctx.font = "16px Arial";
+                    ctx.fillText ("Lāsīšu skaits: " + punkti, 10, 20);
+
+
+
+
+                 }
+                                 function parzimetBumbu() 
+                {
+                    bumbasY = 0;
+                    bumbasX = Math.random() * (canvas.width - 12) + 20;
+                }
+                                function atjaunot() 
+                {
+                    bumbasY += 8; //bumba krīt uz leju ik pa 2 pikseļiem
+                    if (bumbasY > canvas.height) 
+                    {
+                        parzimetBumbu();
+                    }
+                    if (bumbasY + bumbasRadiuss >=canvas.height - grozaAugstums &&
+                     bumbasX > grozaX && bumbasX < grozaX + grozaPlatums)
+                    {
+                        parzimetBumbu();
+                        punkti = punkti + 1;
+                    }
+                    // bumba iekrit groza un sak no jauna
+                }
+
+                // Tiek izveidota nokluasīšanās funkcija šim notikumam. Kad tiks nospiesta bultiņa pa labi tad grozs pavirzīsies 20 px pa labi un ja nospiedīs kreiso bulta tad grozs virzīsies pa kreisi 20 px
+                                document.addEventListener("keydown", function(event) {
+                if (event.key === "ArrowLeft") {
+                    grozaX -= 30;
+                    if (grozaX < 0) grozaX = 0;
+                } 
+   if (event.key === "ArrowRight") {
+                    grozaX += 30;
+                    if (grozaX + grozaPlatums > canvas.width) {
+                    grozaX = canvas.width - grozaPlatums;
+                    }
+                }
+                });
+                // Funkciju atkārtos bezgalīgi, bez apstājas.
+                                function bezgaligiAtkartot() 
+                {
+                    // bumba krit bezgaligi 
+                    atjaunot();
+                    zimet();
+                    requestAnimationFrame(bezgaligiAtkartot);
+                }
+
+                bezgaligiAtkartot();
+
+
+            </script>
+</body>
+</html>

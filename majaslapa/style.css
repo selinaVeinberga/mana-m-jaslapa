@@ -1,0 +1,75 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #C7EFEF;
+    color: #247F7F;
+    }
+    header {
+    background-color: #67C7C7;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    }
+    h2 {
+    color: #000000;
+    text-align: center;
+    }
+    nav {
+    background-color: #A8E1E1;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    } 
+    .saturs {
+        width: 80%;
+        margin: auto;
+        overflow: hidden;
+        padding: 20px;
+        }
+        .produkti {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        }
+        .produkts {
+        background-color: #9ED0EA;
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin-bottom: 20px;
+        width: 30%;
+        text-align: center;
+        }
+        img {
+        max-width: 100%;
+        height: 200px;
+        }
+        footer {
+        background-color: #9CD1F0;
+        color: white;
+        text-align: center;
+        padding: 1rem;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        } 
+        nav {
+            background-color: #95D3F4;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            }
+            nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            }
+            nav a:hover {
+            background-color: #092B3E;
+            } 
+            .info{
+                background-color: #da126f;   
+                border: 2px solid black;
+            }
+            
